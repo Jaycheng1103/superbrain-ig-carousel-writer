@@ -1,218 +1,70 @@
 ---
 name: ig-carousel-writer
-description: IG 輪播圖卡寫手 —— 把一個主題或素材，拆成 5–10 張 Instagram 輪播圖卡：文案結構 + 可截圖的 HTML 圖卡 + Caption。套用 Schoger 設計原則（大字優先、畫面要滿、色塊系統），視覺專業度直接拉滿。會先讀「你的品牌設定」（配色、頭像、帳號名）再生成，所以做出來是你的品牌、不是別人的。當你說「做 IG 輪播」「做圖卡」「做 carousel」「把這個做成輪播圖文」「IG carousel」或語義等價時主動使用。第一次使用會先請你填一份品牌設定。
+description: 製作 Instagram 輪播圖文、IG 圖卡或 carousel，交付逐頁文案、真實素材配置、圖片製作規格、PNG 與 Caption。使用者說「做 IG 輪播」「把這個做成輪播圖文」「用真實照片／截圖做圖卡」「像 apurv_sngh 的圖解風格」時使用。優先用物件、場景、書封、原始介面及少量標註解釋觀念，保留品牌設定；也支援只寫文案、只做素材規劃及純文字教材頁。
 ---
 
-# IG 輪播圖卡寫手（ig-carousel-writer）
+# IG 輪播圖文
 
-把一個主題，變成一套讓人想滑到最後、還想存起來的 Instagram 輪播圖卡。產出三樣東西：**文案拆解 + 每張圖卡的 HTML（可截圖成 PNG）+ Caption。**
+先決定讀者要理解什麼，再讓素材承擔解釋工作。預設採「真實世界素材＋清楚標註」的教學方向，依題材穿插簡潔文字頁。產物存回使用者指定或目前專案的正式位置。先讀 `references/寫作與事實規則.md`。
 
----
+## 本人直接分享（一魚多吃）
 
-## 觸發
+把作者自己的影片、口述或文章改編到另一平台時，說話的人仍是作者本人。讀者不需要看過來源，就能理解這篇內容。
 
-- 做 IG 輪播 / 做圖卡 / 做 carousel
-- 把這個主題做成輪播圖文 / IG carousel
+- 正文直接表達觀點、建議與有依據的經歷。不要用「我在影片裡提過」「影片裡的做法」「作者在影片中分享」「這篇是依影片整理」介紹自己的內容，也不要只是換成「我曾經說過」來保留轉述框架。
+- 例如「我喜歡用一個在影片裡分享過的拆法」可改成「我認為最好的方法是……」；「影片裡提到可以固定聚餐」改成「我的建議是，固定安排聚餐」。依語意自然選擇「我認為」「我的做法是」「我會建議」或直接說明，不強制每句加「我」。
+- 改口吻不能創造事實：有實作依據才寫「我的做法」，建議仍是建議；不把他人的經歷變成自己的，不憑空增加長期習慣、成果、原創歸屬或保證。「我認為最好」可表達作者立場，不自動擴張成客觀最佳。
+- 書籍、研究、他人方法仍保留必要署名或引用。作者自己的來源網址、逐字稿、時碼及改編紀錄放在內部來源／審查備註；公開正文獨立完整。確有導流目的時，可在結尾保留一次「看完整影片」CTA。
+- 交付前逐段檢查「影片裡／影片中／片中／曾提過／依影片整理」及第三人稱介紹作者的句子；依上下文改寫，不機械刪字。原始逐字稿、明確引文、他人內容分析與內部剪輯時碼不受此改寫規則影響。
 
----
+## 1. 讀來源與品牌
 
-## Step 0：先讀「你的品牌設定」（不可跳過）
+- 讀最近的 AGENTS.md、指定主稿及現有品牌文件；已提供的資訊不用重問。若來源是已發布內容，要核對實際發布版本，不能用本地草稿冒充。
+- 確認主題、對象、讀者看完能做的一件事。文案只使用主稿中可確認的主張；照片不能替沒有來源的案例、成果或經歷背書。
+- 讀 `references/品牌設定模板.md`。已有品牌設定就沿用。缺配色時可用白底、近黑字作暫定方向繼續；未知帳號、頭像、Logo 不捏造、不硬塞占位頭像。
+- 使用者只要文案／規劃時，交付文字與素材表即可，不生圖、不建立 HTML。沒有圖仍能完成規劃，將缺件列入拍攝清單。
 
-圖卡是視覺成品，配色、頭像、帳號名一錯，整套就不是你的品牌。動筆前拿到：
+## 2. 決定素材與視覺邏輯
 
-1. **你要做什麼主題**（必要）：主題、素材或想分享的重點。
-2. **你的品牌設定**（必要）：見 `references/品牌設定模板.md`。請作者填好貼回來，至少要有：
-   - 主色、強調色、背景色（HEX）
-   - 顯示名稱、IG handle（@帳號）
-   - 頭像圖檔路徑（沒有就先用純色圓圈占位）
+先讀 `references/real-world-assets.md` 與 `references/design-system.md`。指定視覺參考時，先查看使用者提供的原圖；只學閱讀動線與資訊層級，不挪用素材、署名或框架。
 
-沒填品牌設定 → 先把模板貼給作者填；真的趕時間，用下方「預設安全配色」先做，並提醒作者之後換成自己的色。
+1. 用一句話寫本套核心訊息，選一個讀者熟悉的物件、情境或介面來解釋它。
+2. 將素材分成：可發布原件、只供研究、待確認、生成示意。公開可見不等於可重用；寫實外觀不等於實拍。
+3. 每頁寫下圖片的作用：解釋關係、提供證據、定位操作、建立比喻、比較差異或展示資源。回答不出作用就刪掉裝飾圖。
+4. 對比同一件事時保持構圖、裁切與標籤位置；解釋步驟時沿用同一場景逐步加註。不要為了變化而每頁換風格。
+5. 只有來源與畫面支持時才使用真實截圖、書封或照片；找不到就列出具體自攝／取圖需求，不虛構下載成功。
 
-> **預設安全配色**（作者沒提供時的 fallback）：
-> 主色 `#1A1A2E`、強調色 `#B8860B`、背景 `#F5F5F0`、文字 `#2D2D2D`。
+## 3. 寫逐頁文案與分鏡
 
----
+依 `references/output-template.md` 保存文案、素材帳本與製作規格。預設 5–10 頁；內容需要且平台當前上限允許時可增加，不把來源的 16 頁案例當成平台規格。主稿太短就做較短輪播，不灌水。
 
-## 設計原則（Schoger 方法論）
+- 開場可用具體問題、直接對照、物件比喻或一句主張，不必一律「痛點 → 金句 → CTA」。
+- 每頁一個重點。標題約 8–20 個中文字、內文約 30–80 字是編輯起點，不以字數犧牲必要脈絡；超載先拆頁。
+- 素材主導頁讓讀者先認出物件／介面，再讀標註與結論；純文字頁以標題、說明、例子建立層級。
+- 不必每頁放頭像、Tweet Card、框線或金句盒；必要文字不可裁切。留白用來分組與停頓。
+- 繁中、台灣自然說法；不挪用他人的第一人稱故事、專屬框架、免費資源承諾或留言私訊漏斗。引用別人的方法要署名。
+- Caption 補充使用情境、必要來源與一個合適行動。不要逐句強制換行，不強加 Emoji、hashtag 數量或追蹤要求；CTA 只連到真實存在且可交付的資源。
 
-1. **大字優先** — 標題 64–96px、內文 40–44px、關鍵句 38–48px。寧可大到裁文字，不可小到留空洞。
-2. **大字收緊 tracking** — 40px 以上中文加 `letter-spacing: -0.02em`，畫面更緊湊有力。
-3. **畫面要滿** — 用色塊、表格、列表、數據卡填滿空間。空蕩蕩 = 業餘。
-4. **Outer ring 取代 border** — 容器邊緣用 `box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08)`，比 border 乾淨。
-5. **同心圓角** — 內層圓角 = 外層圓角 − padding。
-6. **左對齊為主** — 內容頁左對齊；只有封面頁、CTA 頁居中。
-7. **重點字加粗變色** — 關鍵詞用主色，數字／工具名用強調色。
-8. **每張圖卡都要有視覺元素** — 不能純文字，至少要有色塊底／邊線／表格／列表／數據卡其中一種。
+## 4. 製作圖片
 
----
+- 預設最終規格 1080 × 1350（4:5）；使用者指定比例優先。先做代表頁再延伸整套，依序完成。
+- 需要生成／編輯 raster 圖時，載入 imagegen，若環境沒有 imagegen skill，使用當前可用且經授權的圖片工具；依工具支援的參考圖方式，先查看本地原圖，再把實際圖片傳入；不可只在 prompt 提檔名。清楚標明哪張是編輯目標、插入素材、風格參考。
+- 原照片、截圖、Logo 的真實內容是保留項。對要求精確不變的介面文字、數字與 Logo，不承諾生成工具能逐像素保留；先生成獨立視覺層，將原件保留於可編輯排版層，使用可用排版工具。需要其他 raster 編輯方式時依當前工具規則及使用者授權處理。
+- 不強制每張原始素材重生成；不把生成圖片叫作實拍，不把介面示意叫作產品截圖。私密素材外送前確認授權。
+- Logo 使用作者指定且有權使用的原件。用生成／編輯工具時實際傳入，不重畫、不換版本；檔案不可讀時回報缺件。不預載講師 Logo 或個人頭像。
+- 不預設 HTML 截圖成品。使用者明確要 HTML 或可編輯網頁時才走 HTML；內容流程的輸出要求優先。工具缺失時交可用規劃、缺件與未完成範圍，不把分鏡稱為 PNG 已完成。
+- 精確逐字校對繁中文字；錯字先修正再重看。保留原稿、素材、prompt／編輯指令與選定輸出。
 
-## 圖卡結構（彈性 5–10 張）
+## 5. 視覺與交付驗收
 
-| 位置 | 類型 | 規範 |
-|------|------|------|
-| 第 1 張 | 封面 | Hook 標題（≤ 15 字）— 讓人想滑下去 |
-| 第 2 張 | 痛點 | 讀者共鳴的現象或問題 |
-| 第 3–N 張 | 觀點 | 每張一個重點，文字精煉 |
-| 倒數第 2 張 | 總結 | 金句或行動指南 |
-| 最後一張 | CTA | 追蹤 / 儲存提醒 + @你的handle |
+逐張打開輸出，並以全套 contact sheet 看節奏；只做規劃時僅檢查文案／分鏡，不宣稱視覺成品通過。
 
-每張限制：標題 ≤ 15 字、內文 ≤ 80 字、**留白 > 文字**。
+- 在約 360px 寬的手機預覽中，標題、主要說明和必要截圖資訊可讀；需要讀的細節太小就裁出局部並保留上下文。
+- 必要文字不越界，圖片不變形，素材不被重蒙版遮住；箭頭有明確起終點，標籤沒有指錯物件。
+- 同一顏色與符號全套語意一致；不只靠顏色區分，搭配文字。
+- 原始介面數字、人物、產品、Logo、來源與內容主張讀回一致。研究圖片未混進可發布資料夾。
+- 逐頁素材作用明確；需要真實素材的頁面確有原件，或在規劃中標示待補，不以泛用 AI 背景充數。
+- 逐頁文案與 Caption 都是作者直接分享，沒有轉述自己來源的口吻；內部素材／製作備註不混入公開內容。
+- Caption 無虛構 CTA；檔名、頁數、比例、順序、版本與缺件已核對。
 
----
-
-## 統一卡片版型（Tweet Card 風格）
-
-```
-┌─────────────────────────────┐
-│  [頭像] 顯示名稱              │
-│         @你的handle          │
-│  ─────────────────────────   │
-│  [標籤]（如有）               │
-│  大標題（64–96px）           │
-│  內文（40–44px，重點字變色）   │
-│  [色塊元素：表格/列表/數據卡]   │
-│  [key-box] 關鍵收束句         │
-│              頁碼 / 總頁數     │
-└─────────────────────────────┘
-```
-
-兩種模式：**A 純文字卡**（背景用品牌背景色）為預設；**B 照片蒙版卡**（作者提供照片時）—— 照片 + 黑色 80% 蒙版，文字白色。
-
----
-
-## HTML 模板（用品牌設定的顏色替換變數）
-
-> 下方 CSS 用 `主色 / 強調色 / 背景色 / 文字色` 當變數說明。生成時換成作者品牌設定的實際 HEX；沒提供就用預設安全配色。尺寸固定 **1080 × 1350px（IG 4:5）**。
-
-### 共用 CSS 基底
-```css
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  width: 1080px; height: 1350px;
-  font-family: 'Noto Sans TC', sans-serif;
-  background: 背景色; color: 文字色;
-  display: flex; flex-direction: column;
-  padding: 64px 72px; position: relative;
-}
-.header { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
-.avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; background: 主色; }
-.author-name { font-size: 32px; font-weight: 700; color: 主色; }
-.author-handle { font-size: 24px; color: #888; font-family: 'Inter', sans-serif; }
-.divider { width: 100%; height: 2px; background: rgba(0,0,0,0.1); }
-.content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
-.title { font-size: 64px; font-weight: 900; color: 主色; margin-bottom: 40px; line-height: 1.3; letter-spacing: -0.02em; }
-.body-text { font-size: 40px; line-height: 1.8; color: #444; margin-bottom: 12px; }
-.body-text strong { font-weight: 700; color: 主色; }
-.page-num { position: absolute; bottom: 40px; right: 72px; font-size: 24px; color: #BBB; font-family: 'Inter', sans-serif; }
-```
-
-### 色塊元素（按需引入）
-```css
-/* 關鍵收束句 */
-.key-box { margin-top: 40px; border-left: 6px solid 強調色; padding: 24px 32px; background: rgba(0,0,0,0.04); border-radius: 0 12px 12px 0; }
-.key-box p { font-size: 38px; font-weight: 700; color: 主色; line-height: 1.6; }
-/* 強調結論（深底白字） */
-.highlight-box { background: 主色; color: #FFF; padding: 36px 40px; border-radius: 16px; margin-top: 48px; font-size: 40px; font-weight: 700; line-height: 1.6; }
-.highlight-box .accent { color: 強調色; }
-/* 引述 */
-.quote-block { margin-top: 32px; background: rgba(0,0,0,0.05); padding: 28px 32px; border-radius: 12px; font-size: 36px; color: #555; line-height: 1.7; font-style: italic; }
-/* 表格 */
-.formula-table { margin-top: 28px; width: 100%; border-collapse: collapse; }
-.formula-table td { padding: 20px 28px; font-size: 36px; border-bottom: 2px solid rgba(0,0,0,0.1); }
-.formula-table .label { color: #888; width: 35%; }
-.formula-table .value { font-weight: 700; color: 主色; }
-/* 數據卡 */
-.stat-row { display: flex; gap: 24px; margin-top: 32px; }
-.stat-card { flex: 1; background: rgba(0,0,0,0.05); border-radius: 16px; padding: 28px 24px; text-align: center; }
-.stat-card .number { font-size: 52px; font-weight: 900; color: 主色; font-family: 'Inter', sans-serif; }
-.stat-card .label { font-size: 30px; color: #888; margin-top: 8px; }
-/* 打勾列表 */
-.checklist { margin-top: 24px; list-style: none; }
-.checklist li { font-size: 38px; line-height: 1.7; color: #444; margin-bottom: 16px; padding-left: 48px; position: relative; }
-.checklist li::before { content: '✓'; position: absolute; left: 0; color: 強調色; font-weight: 900; font-size: 40px; }
-```
-
-### 封面頁（居中、超大字）
-```css
-.content { align-items: center; text-align: center; }
-.main-title { font-size: 96px; font-weight: 900; color: 主色; line-height: 1.3; margin-bottom: 48px; letter-spacing: -0.02em; }
-.subtitle { font-size: 40px; color: #666; line-height: 1.6; }
-```
-
-### 金句頁（深色反轉）
-```css
-body { background: 主色; color: #FFF; }
-.author-handle { color: rgba(255,255,255,0.5); }
-.divider { background: rgba(255,255,255,0.15); }
-```
-
----
-
-## Caption 規則
-
-```
-[Hook — 第一行讓人停下來，不以 emoji 開頭]
-
-[2–3 句摘要核心內容，一句話一行]
-
-儲存這篇，下次需要時回來看 📌
-
----
-#你的主題標籤 ×7–10
-```
-- ≤ 300 字　·　7–10 個 hashtags　·　不寫「追蹤我」
-
----
-
-## 輸出
-
-產出檔案到一個資料夾（例如 `carousel-YYYY-MM-DD-主題/`）：
-1. `slide-01.html` ~ `slide-NN.html` — 每張圖卡 HTML
-2. `caption.md` — IG Caption
-3. `build.sh` — 截圖腳本（用 Playwright 把每張 HTML 截成 PNG）
-
-`build.sh` 範本：
-```bash
-#!/bin/bash
-cd "$(dirname "$0")"
-node -e "
-const { chromium } = require('playwright');
-const fs = require('fs'); const path = require('path');
-(async () => {
-  const browser = await chromium.launch({ headless: true });
-  const slides = fs.readdirSync('.').filter(f => /^slide-\d+\.html$/.test(f)).sort();
-  for (const s of slides) {
-    const page = await browser.newPage();
-    await page.setViewportSize({ width: 1080, height: 1350 });
-    await page.goto('file://' + path.resolve(s), { waitUntil: 'networkidle' });
-    await page.screenshot({ path: s.replace('.html', '.png') });
-    await page.close(); console.log('✅ ' + s);
-  }
-  await browser.close(); console.log('🎉 完成');
-})();
-"
-```
-> 需先安裝 Playwright：`npm i playwright && npx playwright install chromium`
-
----
-
-## 品質檢查
-
-```
-□ 封面 Hook 讓人想滑下去嗎？
-□ 每張圖卡單獨截圖也讀得懂嗎？
-□ 資訊密度夠嗎？（每張都有文字 + 至少一種視覺元素）
-□ 整體有邏輯遞進嗎？
-□ 用的是作者品牌設定的顏色 / 帳號嗎？（不是預設色殘留）
-□ CTA 頁有作者的 @handle 嗎？
-□ 標題 ≤ 15 字、內文 ≤ 80 字嗎？
-□ 沒有「不是 X 而是 Y」句型嗎？
-```
-
----
-
-## 語言與自主執行
-
-- 圖卡內容全中文（產品／品牌名除外，如 ChatGPT、Obsidian）；標籤用「等級一」不用「Level 01」，對比用「之前／現在」。
-- **直接執行不確認**：圖卡張數（5–10，依內容判斷）、模式選擇（有照片用 B）、文字拆分、hashtag。
-- **暫停回報**：照片路徑無效、語料太短拆不出 5 張、品牌設定缺主色。
+最後提供輸出位置、實際完成項目與待補項目。附代表圖／contact sheet 方便查看；未發布就不要宣稱已發布。
